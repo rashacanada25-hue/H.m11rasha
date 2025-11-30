@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מחשבון המרה יוקרתי</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div class="converter-container">
+        <header class="app-header">
+            <h1>מחשבון המרת מטבעות <i class="fas fa-money-bill-wave icon-glow"></i></h1>
+        </header>
+
+        <div class="currency-box from-box">
+            <label for="amount">סכום להמרה:</label>
+            <input type="number" id="amount" value="100" min="0" placeholder="הכנס סכום">
+            
+            <div class="currency-select-wrapper">
+                <select id="currency-from">
+                    <option value="ILS">₪ ILS (שקל)</option>
+                    <option value="USD" selected>US$ (דולר ארה"ב)</option>
+                    <option value="EUR">€ EUR (אירו)</option>
+                    <option value="GBP">£ GBP (ליש"ט)</option>
+                    <option value="JPY">¥ JPY (ין יפני)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="swap-area">
+            <button id="swap-button" title="החלף מטבעות">
+                <i class="fas fa-exchange-alt"></i>
+            </button>
+        </div>
+
+        <div class="currency-box to-box">
+            <label>סכום מקביל:</label>
+            <div class="result-display" id="result-display">
+                --.--
+            </div>
+            
+            <div class="currency-select-wrapper">
+                <select id="currency-to">
+                    <option value="ILS" selected>₪ ILS (שקל)</option>
+                    <option value="USD">US$ (דולר ארה"ב)</option>
+                    <option value="EUR">€ EUR (אירו)</option>
+                    <option value="GBP">£ GBP (ליש"ט)</option>
+                    <option value="JPY">¥ JPY (ין יפני)</option>
+                </select>
+            </div>
+        </div>
+
+        <p class="rate-info" id="rate-info"></p>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

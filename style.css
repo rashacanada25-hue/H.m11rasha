@@ -1,0 +1,268 @@
+/* ======================================================= */
+/* צבעים, גרדיאנטים וצללי ניאון (Luxury & Dynamic Theme) */
+/* ======================================================= */
+:root {
+    --bg-dark: #0A192F; /* רקע כחול כהה / שחור קריר */
+    --card-gradient: linear-gradient(135deg, #1F2D40 0%, #1A233A 100%); /* גרדיאנט כחול לכרטיס */
+    
+    --header-gradient: linear-gradient(45deg, #A855F7, #6D28D9); /* סגול כהה-כחול לכותרת */
+    --accent-gradient: linear-gradient(45deg, #2ED0AC, #05B3A2); /* טורקיז-ירוק זוהר */
+    --result-gradient: linear-gradient(45deg, #FFDD00, #FFA500); /* זהב-כתום נוצץ לתוצאה */
+    
+    --text-light: #FFFFFF;
+    --text-muted: #CBD5E1; /* טקסט אפור בהיר */
+    --input-bg: #2A3B50; /* רקע כהה לשדות קלט */
+    --border-glow-color: #A855F7; /* צבע הילה לגבול */
+
+    /* צללי ניאון ואנימציות */
+    --neon-glow-primary: 0 0 10px rgba(46, 208, 172, 0.7), 0 0 20px rgba(46, 208, 172, 0.5), 0 0 30px rgba(46, 208, 172, 0.3);
+    --neon-glow-secondary: 0 0 10px rgba(255, 221, 0, 0.7), 0 0 20px rgba(255, 165, 0, 0.5), 0 0 30px rgba(255, 165, 0, 0.3);
+    --neon-glow-header: 0 0 15px rgba(168, 85, 247, 0.8), 0 0 30px rgba(109, 40, 217, 0.6);
+}
+
+/* ======================================================= */
+/* Body ורקע דרמטי */
+/* ======================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif; /* פונט חדש ואלגנטי */
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    direction: rtl;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ======================================================= */
+/* כרטיס המחשבון - המרכז עם גרדיאנט וצל ניאון */
+/* ======================================================= */
+.converter-container {
+    max-width: 500px; /* קצת רחב יותר */
+    width: 100%;
+    background: var(--card-gradient);
+    padding: 40px;
+    border-radius: 25px; 
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.7), 0 0 50px rgba(109, 40, 217, 0.3); /* צל עמוק עם נגיעת ניאון */
+    text-align: center;
+    transition: all 0.4s ease-in-out;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden; /* לוודא שהניאון לא זולג החוצה */
+}
+
+.converter-container:hover {
+    transform: translateY(-10px); /* תזוזה יותר דרמטית */
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), var(--neon-glow-primary); /* הילה נוספת בריחוף */
+}
+
+/* ======================================================= */
+/* כותרת האפליקציה - בולטת עם אייקון זוהר */
+/* ======================================================= */
+.app-header h1 {
+    color: var(--text-light);
+    background: var(--header-gradient); /* גרדיאנט לכותרת */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 35px;
+    font-weight: 700;
+    font-size: 2.8em; /* כותרת גדולה יותר */
+    letter-spacing: 1px;
+    text-shadow: var(--neon-glow-header); /* הילה ניאון לכותרת */
+    transition: text-shadow 0.5s ease-in-out;
+}
+
+.app-header h1 .icon-glow {
+    font-size: 0.9em; /* אייקון מעט קטן יותר מהטקסט */
+    margin-right: 10px; /* מרווח מהטקסט */
+    color: #FFDD00; /* צבע זהב זוהר לאייקון */
+    text-shadow: 0 0 10px #FFDD00, 0 0 20px #FFD700; /* הילה לאייקון */
+    animation: icon-pulse 2s infinite alternate ease-in-out; /* אנימציית פעימה לאייקון */
+}
+
+@keyframes icon-pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.05); opacity: 1; }
+}
+
+/* ======================================================= */
+/* שדות קלט ובחירה - עיצוב כהה, הדגשה זוהרת בפוקוס */
+/* ======================================================= */
+.currency-box {
+    background-color: var(--input-bg); /* רקע כהה יותר לשדות */
+    border-radius: 18px;
+    padding: 20px;
+    margin: 25px 0;
+    border: 1px solid rgba(173, 216, 230, 0.2); /* גבול עדין */
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* הדגשה זוהרת בפוקוס */
+.currency-box:focus-within {
+    border-color: var(--border-glow-color); 
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.3), 0 0 15px rgba(168, 85, 247, 0.5); /* הילה סגולה */
+    animation: none; /* מבטל פעימה אם קיימת, לטובת גלואו */
+}
+
+.currency-box label {
+    color: var(--text-muted); /* צבע לייבלים עדין */
+    font-weight: 600;
+    font-size: 1.05em;
+    margin-bottom: 10px;
+}
+
+#amount {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: transparent;
+    font-size: 2.5em; /* גודל פונט גדול יותר */
+    font-weight: 700;
+    color: var(--text-light); /* צבע בהיר לטקסט */
+    text-align: right;
+    outline: none;
+    transition: color 0.3s ease-in-out;
+}
+
+#amount::placeholder {
+    color: #6C7A89;
+}
+
+/* עיצוב הסלקט משודרג */
+.currency-select-wrapper::after {
+    color: var(--border-glow-color); /* צבע הילה לחץ */
+}
+
+.currency-select-wrapper select {
+    background-color: var(--input-bg);
+    border: 1px solid rgba(173, 216, 230, 0.2);
+    color: var(--text-light);
+    padding: 12px 40px 12px 15px;
+    font-size: 1.1em;
+    border-radius: 12px;
+}
+
+.currency-select-wrapper select:hover {
+    border-color: var(--border-glow-color);
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+}
+.currency-select-wrapper select:focus {
+    border-color: var(--border-glow-color);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.3);
+}
+
+/* ======================================================= */
+/* תצוגת תוצאה - גרדיאנט זוהר ואנימציית הופעה דרמטית */
+/* ======================================================= */
+.result-display {
+    width: 100%;
+    padding: 20px;
+    background: var(--result-gradient); /* גרדיאנט זהב-כתום נוצץ */
+    color: var(--text-dark); /* טקסט כהה על רקע בהיר */
+    font-size: 2.8em; /* גודל פונט גדול מאוד */
+    font-weight: 700;
+    box-shadow: var(--neon-glow-secondary); /* הילת ניאון */
+    min-height: 80px;
+    animation: result-appear 0.6s ease-out forwards; /* אנימציה חדשה */
+    border-radius: 12px;
+    margin-bottom: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes result-appear {
+    from { opacity: 0; transform: translateY(20px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ======================================================= */
+/* כפתור החלפה (Swap) - קפיצה זוהרת ואנימציית הובר חזקה */
+/* ======================================================= */
+.swap-area {
+    margin: 20px 0;
+}
+
+#swap-button {
+    background: var(--accent-gradient); 
+    color: var(--text-light);
+    border-radius: 50%;
+    width: 70px; /* כפתור גדול יותר */
+    height: 70px;
+    font-size: 1.8em;
+    box-shadow: var(--neon-glow-primary); /* הילה קבועה */
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55), box-shadow 0.4s ease-in-out; /* אנימציית קפיצה */
+}
+
+/* אפקט הובר דרמטי */
+#swap-button:hover {
+    transform: scale(1.2) translateY(-5px); /* קפיצה והגדלה חזקה */
+    box-shadow: 0 0 30px rgba(46, 208, 172, 0.9), 0 0 50px rgba(5, 179, 162, 0.7); /* הילה חזקה יותר */
+}
+
+/* אנימציית סיבוב בעת לחיצה (משתמשת בטרנזישן חדש) */
+.swap-button.rotate-animation {
+    animation: swap-spin-bounce 0.6s ease-in-out forwards;
+}
+
+@keyframes swap-spin-bounce {
+    0% { transform: rotate(0deg) scale(1); }
+    30% { transform: rotate(100deg) scale(1.3); } /* קפיצה דרמטית */
+    70% { transform: rotate(260deg) scale(0.9); } /* משיכה פנימה */
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ======================================================= */
+/* מידע על שער חליפין ורספונסיביות */
+/* ======================================================= */
+.rate-info {
+    margin-top: 25px;
+    font-size: 1em;
+    color: var(--text-muted);
+}
+
+/* רספונסיביות - לוודא מראה טוב במובייל */
+@media (max-width: 400px) {
+    body {
+        padding: 10px;
+        align-items: flex-start; /* יישור לראש המסך במובייל */
+    }
+    .converter-container {
+        padding: 25px;
+        margin-top: 20px; /* רווח קטן מהקצה */
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+        transform: none; /* מבטל ריחוף במובייל */
+    }
+    .converter-container:hover {
+        transform: none;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+    .app-header h1 {
+        font-size: 2.2em;
+        margin-bottom: 25px;
+    }
+    .app-header h1 .icon-glow {
+        font-size: 0.8em;
+    }
+    #amount {
+        font-size: 2em;
+    }
+    .result-display {
+        font-size: 2.2em;
+        min-height: 70px;
+    }
+    #swap-button {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5em;
+    }
+}
